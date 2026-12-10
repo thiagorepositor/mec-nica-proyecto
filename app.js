@@ -11,8 +11,8 @@ app.use(cors());
 let RegistroRoutes = require('./routes/RegistroRoutes');
 let InicioRoutes = require('./routes/InicioRoutes');
 
-app.use('/api/registro', RegistroRoutes);
-app.use('/api/login', InicioRoutes);
+app.use('/api/', RegistroRoutes);
+app.use('/api', InicioRoutes);
 
 app.get('/', (req, res) => {
     return res.json({

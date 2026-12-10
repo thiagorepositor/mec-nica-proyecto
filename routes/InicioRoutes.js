@@ -1,10 +1,33 @@
 
-let express = require('express');
-let router = express.Router();
-let InicioController = require('../controllers/InicioController');
+let express = require('express')
+let router = express.Router()
+const jwt = require("jsonwebtoken")
 
-let inicio = new InicioController();
+let InicioController = require('../controllers/InicioController')
 
-router.post('/login', inicio.login);
+let InicioRoute = new InicioController()
 
-module.exports = router;
+function verificarT(req,res,next){
+    let token = req.headers.authorization
+    if(!token){
+        return res.json({mensaje:"token no proporcionado"})
+    }
+    jwt.verify(token,process.env.TOKEN_SECRET,(error,user)=>{
+       if(error){
+        return res.json({mensaje:"token invalido"})
+       }
+       else{
+        req.usuario = user
+        next()
+       }
+    })
+}
+
+router.post('/registrarse', InicioRoute.registrarse)
+router.post('/login', InicioRoute.login)
+
+router.get('/verificar', verificarT, (req,res)=>{
+    res.json({mensaje:"token valido", usuario:req.usuario})
+})
+
+module.exports = router
