@@ -1,0 +1,91 @@
+/* Estilos sencillos, con Arial */
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f4f6;
+  margin: 0;
+  padding: 20px;
+  color: #1f2937;
+}
+
+.login, .dashboard {
+  background: white;
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.login {
+  max-width: 320px;
+}
+
+.login form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tarjetas {
+  display: flex;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.tarjeta {
+  flex: 1;
+  background: #eef2ff;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.tarjeta strong {
+  font-size: 28px;
+}
+
+input {
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+button {
+  padding: 8px 14px;
+  margin-left: 6px;
+  border: none;
+  border-radius: 6px;
+  background: #4f46e5;
+  color: white;
+  cursor: pointer;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 8px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+  font-size: 14px;
+}
+
+.error {
+  color: #b91c1c;
+}
+
+/* En pantallas pequeñas, las tarjetas se apilan */
+@media (max-width: 600px) {
+  .tarjetas {
+    flex-direction: column;
+  }
+}
