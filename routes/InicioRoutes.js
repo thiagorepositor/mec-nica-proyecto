@@ -23,7 +23,6 @@ function verificarT(req,res,next){
     })
 }
 
-router.post('/registrarse', InicioRoute.registrarse)
 router.post('/login', InicioRoute.login)
 router.get('/usuarios', verificarT, InicioRoute.listar)
 

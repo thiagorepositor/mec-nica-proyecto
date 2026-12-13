@@ -3,9 +3,9 @@ let express = require('express')
 let router = express.Router()
 const jwt = require("jsonwebtoken")
 
-let InicioController = require('../controllers/InicioController')
+let RegistroController = require('../controllers/RegistroController')
 
-let InicioRoute = new InicioController()
+let RegistroRoute = new RegistroController()
 
 function verificarT(req,res,next){
     let token = req.headers.authorization
@@ -23,6 +23,6 @@ function verificarT(req,res,next){
     })
 }
 
-router.post('/registrarse', InicioRoute.registrarse)
+router.post('/registrarse', RegistroRoute.registrarse)
 
 module.exports = router
