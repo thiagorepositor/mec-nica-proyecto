@@ -25,6 +25,7 @@ function verificarT(req,res,next){
 
 router.post('/registrarse', InicioRoute.registrarse)
 router.post('/login', InicioRoute.login)
+router.get('/usuarios', verificarT, InicioRoute.listar)
 
 router.get('/verificar', verificarT, (req,res)=>{
     res.json({mensaje:"token valido", usuario:req.usuario})
