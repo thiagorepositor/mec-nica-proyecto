@@ -3,8 +3,8 @@ import { useEffect, useState } from 'react'
 import Login from './Login.jsx'
 import Dashboard from './Dashboard.jsx'
 
-// Dirección del backend (el de Oscar usa el 3000, el nuestro el 3001)
-const API = 'http://localhost:3001/api'
+// Dirección del backend de Fernando (puerto 3000)
+const API = 'http://localhost:3000/api'
 
 function App() {
   // Leemos el token guardado en el navegador (si existe, la sesión sigue activa)

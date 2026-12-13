@@ -6,6 +6,27 @@ require('dotenv').config();
 
 class InicioController {
 
+    // Lista todos los usuarios (sin mostrar la contraseña)
+    listar = async (req, res) => {
+        try {
+            let usuarios = await usuario.findAll({
+                attributes: { exclude: ['contrasena'] },
+                order: [['idUsuario', 'ASC']]
+            });
+
+            return res.status(200).json({
+                tipo: "success",
+                total: usuarios.length,
+                usuarios: usuarios
+            });
+        } catch (error) {
+            return res.status(500).json({
+                tipo: "error",
+                mensaje: "Error al consultar los usuarios"
+            });
+        }
+    }
+
     login = async (req, res) => {
 
         let { correo, contrasena } = req.body;
