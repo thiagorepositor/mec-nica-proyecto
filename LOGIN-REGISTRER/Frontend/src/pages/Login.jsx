@@ -32,7 +32,7 @@ export default function Login() {
             icon: rep.tipo
        }).then(() => {
             if (rep.tipo === "success") {
-                window.location.href = "/dashboard/";
+                window.location.href = "/dashboard";
             }
        });
         
