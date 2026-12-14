@@ -30,6 +30,10 @@ export default function Login() {
         Swal.fire({ 
             title: rep.mensaje,
             icon: rep.tipo
+       }).then(() => {
+            if (rep.tipo === "success") {
+                window.location.href = "/dashboard/";
+            }
        });
         
     }
